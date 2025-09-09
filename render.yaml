@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: telegram-drug-monitor
+    env: docker
+    dockerfilePath: Dockerfile
+    envVars:
+      - key: PORT
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_NAME
+        value: telegram_drug_monitor
+      - key: FLASK_ENV
+        value: production
+      - key: PYTHONPATH
+        value: .
+    autoDeploy: true
+    healthCheckPath: /health
+    plan: starter
+    disk:
+      name: telegram-monitor-disk
+      mountPath: /tmp
+      sizeGB: 1
+    scaling:
+      minInstances: 1
+      maxInstances: 3
